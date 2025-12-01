@@ -1,0 +1,17 @@
+<div class="list-container">
+  <h2>Lista de Productos ({{ products.length }})</h2>
+
+  <div *ngIf="products.length === 0" class="empty-message">
+    No hay productos agregados. ¡Comienza agregando uno!
+  </div>
+
+  <div *ngFor="let product of products" class="product-card">
+    <div class="product-info">
+      <h3>{{ product.name }}</h3>
+      <p class="price">${{ product.price.toFixed(2) }}</p>
+    </div>
+    <button (click)="deleteProduct(product.id)" class="btn-delete">
+      ❌
+    </button>
+  </div>
+</div>
